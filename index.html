@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazenda Sorriso | Agronegócio de Qualidade</title>
+    <style>
+        /* RESET DE ESTILOS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-principal: #1b4332; /* Verde Floresta Escuro */
+            --verde-claro: #40916c;     /* Verde Folha */
+            --verde-capa-1: #081c15;    /* Verde Profundo para o gradiente */
+            --verde-capa-2: #1b4332;    /* Verde Médio para o gradiente */
+            --laranja-destaque: #2d6a4f; /* Tom de verde contrastante para botões */
+            --escuro: #081c15;
+            --cinza-fundo: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--cinza-fundo);
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* CABEÇALHO */
+        header {
+            background-color: rgb(255, 255, 255);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo h1 {
+            color: var(--verde-principal);
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* HERO BANNER - ATUALIZADO COM CORES VERDES */
+        .hero {
+            background: linear-gradient(135deg, rgba(8, 28, 21, 0.9), rgba(45, 106, 79, 0.85)), url('https://unsplash.com') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: rgb(255, 255, 255);
+            padding: 20px;
+            margin-top: 70px;
+            border-bottom: 5px solid var(--verde-claro);
+        }
+
+        .hero-content h2 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #d8f3dc; /* Verde bem claro para legibilidade */
+        }
+
+        .btn {
+            background-color: #52b788; /* Verde menta vibrante para o botão */
+            color: #081c15;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #74c69d;
+            transform: scale(1.05);
+        }
+
+        /* SESSÕES GERAIS */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--escuro);
+            margin-bottom: 40px;
+        }
+
+        /* SOBRE */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .sobre-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* PRODUTOS */
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .produto-card {
+            background: rgb(255, 255, 255);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .produto-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .produto-info {
+            padding: 20px;
+        }
+
+        .produto-info h3 {
+            color: var(--verde-principal);
+            margin-bottom: 10px;
+        }
+
+        .tag-mercado {
+            display: inline-block;
+            background: #d8f3dc;
+            color: #1b4332;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: var(--escuro);
+            color: rgb(255, 255, 255);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .sobre-grid { grid-template-columns: 1fr; }
+            .hero-content h2 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGAÇÃO -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <h1>Fazenda <span style="color: var(--verde-claro);">Sorriso Agro</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Quem Somos</a></li>
+                <li><a href="#produtos">Nossa Produção</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO / APRESENTAÇÃO (COM CORES VERDES) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Da Capital do Agronegócio direto para a sua mesa</h2>
+            <p>Variedade, riqueza nutricional e fornecimento em larga escala em Sorriso - MT.</p>
+            <a href="#produtos" class="btn">Conheça Nossos Produtos</a>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre">
+        <h2 class="section-title">Cultivando Qualidade em Sorriso - MT</h2>
+        <div class="sobre-grid">
+            <div class="sobre-texto">
+                <h3>Tradição e Tecnologia no Campo</h3>
+                <p>Localizada no coração de Mato Grosso, nossa fazenda se destaca pela rica variedade de culturas hortifrúti e grãos. Desenvolvemos um sistema de manejo sustentável que garante alimentos frescos e de alto padrão o ano inteiro.</p>
+                <br>
+                <p>Somos fornecedores homologados das maiores redes de supermercados da região e distribuidores consolidados nas feiras locais, garantindo pontualidade, frescor e segurança alimentar em cada entrega.</p>
+            </div>
+            <div class="sobre-img">
+                <img src="https://unsplash.com" alt="Plantação em Sorriso">
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos">
+        <h2 class="section-title">Nossa Rica Variedade</h2>
+        <div class="produtos-grid">
+            
+            <!-- Card 1 -->
+            <div class="produto-card">
+                <div class="produto-img" style="background-image: url('https://unsplash.com');"></div>
+                <div class="produto-info">
+                    <h3>Hortaliças Selecionadas</h3>
+                    <p>Alfaces, rúculas e temperos cultivados com sistema de irrigação inteligente. Diariamente para as feiras.</p>
+                    <span class="tag-mercado">Feiras & Mercados</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="produto-card">
+                <div class="produto-img" style="background-image: url('https://unsplash.com');"></div>
+                <div class="produto-info">
+                    <h3>Legumes de Alta Qualidade</h3>
+                    <p>Tomates, pimentões e abóboras com rigoroso controle de qualidade para abastecer gôndolas de grandes redes.</p>
+                    <span class="tag-mercado">Grandes Mercados</span>
+                </div>
+            </div>
+
+            <!-- Card 3 (Finalizado) -->
+            <div class="produto-card">
+                <div class="produto-img" style="background-image: url('https://unsplash.com');"></div>
+                <div class="produto-info">
+                    <h3>Grãos Selecionados</h3>
+                    <p>Milho e soja produzidos com alta tecnologia de sementes, focando na máxima produtividade por hectare.</p>
+                    <span class="tag-mercado">Agronegócio</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>&copy; 2026 Fazenda Sorriso Agro. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
